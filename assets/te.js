@@ -1,7 +1,17 @@
 'use strict';
 // Telugu text. Left side must match the English text on the page exactly.
 const TE = {
-  'Pranay Safety Net | Balcony Safety Nets & Invisible Grills': 'ప్రణయ్ సేఫ్టీ నెట్ | బాల్కనీ సేఫ్టీ నెట్స్, ఇన్విజిబుల్ గ్రిల్స్',
+  'Balcony Safety Nets & Invisible Grills | Pranay Safety Net': 'బాల్కనీ సేఫ్టీ నెట్స్, ఇన్విజిబుల్ గ్రిల్స్ | ప్రణయ్ సేఫ్టీ నెట్',
+  'Balcony safety nets, invisible grills, bird netting and sports nets, measured and fitted by Pranay Safety Net. Call or WhatsApp 90144 60935 to book a site visit.': 'బాల్కనీ సేఫ్టీ నెట్స్, ఇన్విజిబుల్ గ్రిల్స్, పావురాల నెట్స్, స్పోర్ట్స్ నెట్స్ కొలిచి అమరుస్తాం. సైట్ విజిట్ కోసం 90144 60935 కు కాల్ లేదా వాట్సాప్ చేయండి.',
+  'Balcony safety nets and invisible grills, measured and fitted to your home. Call or WhatsApp 90144 60935.': 'మీ ఇంటికి కొలిచి అమర్చే బాల్కనీ సేఫ్టీ నెట్స్, ఇన్విజిబుల్ గ్రిల్స్. 90144 60935 కు కాల్ లేదా వాట్సాప్ చేయండి.',
+  'Pranay Safety Net': 'ప్రణయ్ సేఫ్టీ నెట్',
+  'Balcony with a safety net fixed behind the railing': 'రెయిలింగ్ వెనుక సేఫ్టీ నెట్ అమర్చిన బాల్కనీ',
+  'Balcony with a fine white safety net fixed behind the railing, looking out over trees': 'రెయిలింగ్ వెనుక సన్నని తెల్లని సేఫ్టీ నెట్ అమర్చిన బాల్కనీ, బయట చెట్లు',
+  'Fitter fixing the edge of a safety net to a balcony wall': 'బాల్కనీ గోడకు సేఫ్టీ నెట్ అంచు బిగిస్తున్న పనివాడు',
+  'Main': 'ప్రధాన మెనూ',
+  'Footer': 'పేజీ చివరి మెనూ',
+  'Type': 'రకం',
+  'Gallery, scroll sideways': 'గ్యాలరీ, పక్కకు జరపండి',
   'Skip to services': 'సేవలకు వెళ్ళండి',
   'Services': 'సేవలు',
   'Plan your size': 'మీ సైజు చూడండి',

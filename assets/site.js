@@ -9,41 +9,9 @@ const icons = {
 };
 $$('i[data-icon]').forEach(el => el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + icons[el.dataset.icon] + '</svg>');
 
-// Language: remember the English text of the page, then swap it on demand
-let lang = 'en';
+// The page itself is already in one language (/ or /te/); this covers text added by the script
+const lang = document.documentElement.lang === 'te' ? 'te' : 'en';
 const t = (s, v = {}) => { const out = lang === 'te' && TE[s] || s; return out.replace(/{(\w+)}/g, (_, k) => v[k]); };
-const texts = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-while (walker.nextNode()) { const n = walker.currentNode; if (TE[n.data.trim()]) texts.push([n, n.data.trim(), n.data]); }
-const title = document.title, floatLabel = $('.waFloat').getAttribute('aria-label');
-
-// name, photo, short text, what we check
-const services = [
-  ['Balcony safety nets', 'balcony', 'Mesh cut to the shape of your balcony, including corners and side openings.', 'Tell us about railings, planters and any existing grills. We’ll review the edges and suggest a mesh and fixing layout that suits the opening.'],
-  ['Invisible grills', 'grill', 'Slim vertical steel cables for balconies and windows with a clear view.', 'Compare cable spacing and frame finishes on site. We check the mounting surfaces and discuss access for cleaning and window operation.'],
-  ['Pigeon and bird nets', 'pigeon', 'Netting for ledges, utility areas and other places where birds roost.', 'Show us the ledges, pipes and AC units around the opening. We plan coverage around them while allowing access for servicing.'],
-  ['Pet safety nets', 'pet', 'Custom mesh for balconies, windows and utility spaces in homes with pets.', 'Tell us about your pet, the openings and any chewing or climbing habits so we can discuss suitable materials and maintenance.'],
-  ['Staircase safety nets', 'staircase', 'Shaped panels for stair rails, open landings and indoor stairwells.', 'We check the slope of the stairs, the gaps between rails and which sections need to stay clear for handrail access.'],
-  ['Mosquito screens', 'mosquito', 'Fine insect mesh for openable windows, doors and ventilation panels.', 'Let us know whether your windows slide or swing. We measure the frame and discuss fixed or removable mesh and handle clearance.'],
-  ['Duct area nets', 'duct', 'Made-to-measure panels for open shafts and apartment utility ducts.', 'We review the shaft edges, service pipes and maintenance access with your building representative before planning the layout.'],
-  ['Cricket practice nets', 'cricket', 'Side and overhead nets for practice pitches, academies and box cricket.', 'Share the pitch length, available height and support locations. We’ll discuss side panels, roof netting and entry points.'],
-  ['Sports and turf nets', 'turf', 'Perimeter and overhead netting for turfs, courts and school grounds.', 'Tell us the sport and the size of the playing area. We’ll review the posts, entry points and clearances for lights and equipment.']
-];
-const renderList = () => $('#list').innerHTML = services.map(([name, pic, short, more], i) => `<details class="svc" name="service"${i ? '' : ' open'}>
-<summary><h3>${t(name)}</h3><p>${t(short)}</p><img src="assets/${pic}.webp" width="492" height="331" loading="lazy" alt=""></summary>
-<div class="open"><img src="assets/${pic}.webp" width="492" height="331" loading="lazy" alt="${t(name)}"><div><p class="short">${t(short)}</p><p>${t(more)}</p><button class="btn" data-request="quote" data-service="${i}">${t('Get a quote')}</button></div></div></details>`).join('');
-
-// To add real work photos: put the file in assets/ and add a line here. true = wide.
-const gallery = [
-  ['Invisible grill on a long balcony', 'invisible-grill.webp', true],
-  ['Bird netting on a ledge', 'pigeon.webp'],
-  ['Cricket practice cage', 'cricket.webp'],
-  ['Balcony safety net', 'balcony-net.webp', true],
-  ['Staircase net', 'staircase.webp'],
-  ['Balcony net for a pet', 'pet.webp'],
-  ['Turf perimeter net', 'turf.webp'],
-  ['Duct area net', 'duct.webp']
-];
-const renderStrip = () => $('#strip').innerHTML = gallery.map(([name, file, wide], i) => `<button data-photo="${i}"${wide ? ' class="wide"' : ''}><img src="assets/${file}" loading="lazy" alt="">${t(name)}</button>`).join('');
 
 // Size planner
 const w = $('#w'), h = $('#h');
@@ -83,7 +51,7 @@ function show(html, viewer) {
 let at = 0;
 function photo(i) {
   at = (i + gallery.length) % gallery.length;
-  show(`<img src="assets/${gallery[at][1]}" alt="${t(gallery[at][0])}"><div class="move"><button data-move="-1">${t('Previous')}</button><strong id="dialogTitle" aria-live="polite">${t(gallery[at][0])}</strong><button data-move="1">${t('Next')}</button></div>`, true);
+  show(`<img src="/assets/${gallery[at][1]}" alt="${t(gallery[at][0])}"><div class="move"><button data-move="-1">${t('Previous')}</button><strong id="dialogTitle" aria-live="polite">${t(gallery[at][0])}</strong><button data-move="1">${t('Next')}</button></div>`, true);
 }
 function request(type, i = -1, size = '') {
   const visit = type === 'visit';
@@ -128,24 +96,12 @@ document.addEventListener('keydown', e => {
   if (modal.open && modal.classList.contains('viewer') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) photo(at + (e.key === 'ArrowRight' ? 1 : -1));
 });
 
-function setLang(to) {
-  lang = to;
-  document.documentElement.lang = to === 'te' ? 'te' : 'en-IN';
-  document.title = t(title);
-  texts.forEach(([node, key, raw]) => node.data = to === 'te' ? raw.replace(key, () => TE[key]) : raw);
-  $$('[data-wa]').forEach(a => a.href = waLink(t('Hello Pranay Safety Net, I would like to know more about ' + a.dataset.wa + '.')));
-  $('.waFloat').setAttribute('aria-label', t(floatLabel));
-  $('#lang').textContent = to === 'te' ? 'English' : 'తెలుగు'; $('#lang').lang = to === 'te' ? 'en' : 'te';
-  renderList(); renderStrip(); draw(); menu(false);
-}
-$('#lang').onclick = () => {
-  setLang(lang === 'te' ? 'en' : 'te');
-  try { localStorage.setItem('lang', lang); } catch {}
-  const u = new URL(location); lang === 'te' ? u.searchParams.set('lang', 'te') : u.searchParams.delete('lang'); history.replaceState(null, '', u);
-};
-let saved = ''; try { saved = localStorage.getItem('lang'); } catch {}
-setLang((new URLSearchParams(location.search).get('lang') || saved) === 'te' ? 'te' : 'en');
+$$('[data-wa]').forEach(a => a.href = waLink(t('Hello Pranay Safety Net, I would like to know more about ' + a.dataset.wa + '.')));
+draw();
 
 const links = $$('#links a');
 const spy = () => { let id = ''; links.forEach(a => { if ($(a.hash).getBoundingClientRect().top < 160) id = a.hash; }); links.forEach(a => a.classList.toggle('on', a.hash === id)); };
 addEventListener('scroll', spy, { passive: true }); spy();
+
+// Remember the language picked with the header link
+$('#lang').addEventListener('click', () => { try { localStorage.setItem('lang', lang === 'te' ? 'en' : 'te'); } catch {} });
