@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pranay-safety-net.vercel.app/sitemap.xml
